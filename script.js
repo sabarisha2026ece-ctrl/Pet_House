@@ -28,7 +28,7 @@ const $  = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const byId = id => pets.find(p => p.id === Number(id));
 
-const ageText = a => a < 1 ? ${Math.round(a * 12)} months : ${a} yr${a > 1 ? "s" : ""};
+const ageText = a => a < 1 ? `${Math.round(a * 12)} months` : `${a} yr${a > 1 ? "s" : ""}`;
 const ageGroup = a => a < 1 ? "baby" : a <= 3 ? "young" : "adult";
 
 // Cartoon picture (used when the online photo can't load)
@@ -41,8 +41,8 @@ function art(type) {
     <text x="240" y="240" font-size="190" text-anchor="middle">${EMOJI[type]}</text></svg>`;
   return "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg);
 }
-const photo = p => p.img || https://loremflickr.com/480/360/${KEYWORD[p.type]}?lock=${p.id};
-const imgTag = p => <img src="${photo(p)}" alt="${p.name}, a ${p.age < 1 ? "young " : ""}${p.breed}" loading="lazy" data-type="${p.type}" onerror="fallbackImg(this)">;
+const photo = p => p.img || `https://loremflickr.com/480/360/${KEYWORD[p.type]}?lock=${p.id}`;
+const imgTag = p => `<img src="${photo(p)}" alt="${p.name}, a ${p.age < 1 ? "young " : ""}${p.breed}" loading="lazy" data-type="${p.type}" onerror="fallbackImg(this)">`;
 window.fallbackImg = img => { img.onerror = null; img.src = art(img.dataset.type); };
 
 /* ---------- 3. STATE ---------- */
@@ -70,7 +70,7 @@ function render() {
     (!q || p.name.toLowerCase().includes(q) || p.breed.toLowerCase().includes(q))
   );
 
-  $("#count").textContent = Showing ${list.length} of ${pets.length} pets;
+  $("#count").textContent = `Showing ${list.length} of ${pets.length} pets`;
 
   grid.innerHTML = list.length ? list.map((p, i) => {
     const gone = adopted.has(p.id);
@@ -92,7 +92,7 @@ function render() {
         </div>
       </div>
     </article>`;
-  }).join("") : <p class="empty">No pets match these filters. Try a different type or age.</p>;
+  }).join("") : '<p class="empty">No pets match these filters. Try a different type or age.</p>';
 
   updateStats();
   fillPetSelect();
@@ -127,7 +127,7 @@ grid.addEventListener("click", e => {
     favs.has(id) ? favs.delete(id) : favs.add(id);
     fav.classList.toggle("on");
     save(); updateStats();
-    toast(favs.has(id) ? ${byId(id).name} added to favourites ❤️ : "Removed from favourites");
+    toast(favs.has(id) ? `${byId(id).name} added to favourites ❤️` : "Removed from favourites");
   }
   if (view) openModal(byId(view.dataset.view));
   if (adopt) goToForm(adopt.dataset.adopt);
@@ -147,7 +147,7 @@ function openModal(p) {
       <div class="tags"><span>${EMOJI[p.type]} ${p.type}</span><span>${p.breed}</span><span>${ageText(p.age)}</span><span>${p.gender}</span></div>
       <p>${p.about}</p>
       <button class="btn" ${adopted.has(p.id) ? "disabled" : ""} id="modalAdopt" data-id="${p.id}">
-        ${adopted.has(p.id) ? "Already adopted" : Adopt ${p.name}}
+        ${adopted.has(p.id) ? "Already adopted" : `Adopt ${p.name}`}
       </button>
     </div>`;
   modal.showModal();
@@ -165,7 +165,7 @@ $("#modalBody").addEventListener("click", e => {
 const heroPets = [1, 2, 3].map(byId);
 function renderStack() {
   $("#heroStack").innerHTML = heroPets.map((p, i) =>
-    <figure class="polaroid p${i}">${imgTag(p)}<span>${p.name}</span></figure>).join("");
+    `<figure class="polaroid p${i}">${imgTag(p)}<span>${p.name}</span></figure>`).join("");
 }
 $("#heroStack").addEventListener("click", () => {
   heroPets.push(heroPets.shift());   // bring the next pet to the front
@@ -178,9 +178,9 @@ const petSelect = $("#petSelect");
 
 function fillPetSelect() {
   const current = petSelect.value;
-  petSelect.innerHTML = <option value="">Choose a pet</option> +
+  petSelect.innerHTML = '<option value="">Choose a pet</option>' +
     pets.filter(p => !adopted.has(p.id))
-        .map(p => <option value="${p.id}">${EMOJI[p.type]} ${p.name} (${p.breed})</option>).join("");
+        .map(p => `<option value="${p.id}">${EMOJI[p.type]} ${p.name} (${p.breed})</option>`).join("");
   petSelect.value = [...petSelect.options].some(o => o.value === current) ? current : "";
   showPreview();
 }
@@ -188,8 +188,8 @@ function fillPetSelect() {
 function showPreview() {
   const p = byId(petSelect.value);
   $("#petPreview").innerHTML = p
-    ? ${imgTag(p)}<div><h3>${p.name}</h3><p class="meta">${p.breed} · ${ageText(p.age)}</p></div>
-    : <p class="placeholder">Pick a pet to see their photo here.</p>;
+    ? `${imgTag(p)}<div><h3>${p.name}</h3><p class="meta">${p.breed} · ${ageText(p.age)}</p></div>`
+    : '<p class="placeholder">Pick a pet to see their photo here.</p>';
 }
 petSelect.addEventListener("change", showPreview);
 
@@ -218,7 +218,7 @@ function check(name) {
   const el = form.elements[name];
   const result = rules[name](el.value, el);
   const ok = result === true;
-  $(#err-${name}).textContent = ok ? "" : result;
+  $(`#err-${name}`).textContent = ok ? "" : result;
   const wrap = el.closest(".field");
   if (wrap) { wrap.classList.toggle("invalid", !ok); wrap.classList.toggle("valid", ok); }
   return ok;
