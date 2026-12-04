@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PetHouse – Pet Adoption</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Fredoka:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="nav">
+  <a class="logo" href="#home">🐾 PetHouse</a>
+  <nav>
+    <a href="#pets">Find a pet</a>
+    <a href="#life">Life here</a>
+    <a href="#adopt">Adopt</a>
+  </nav>
+</header>
+
+<main>
+  <!-- HERO -->
+  <section class="hero" id="home">
+    <div class="hero-text">
+      <h1>Every pet here is waiting for a home.</h1>
+      <p>Browse our dogs, cats, rabbits and birds, watch them play, and send an adoption request in two minutes.</p>
+      <a class="btn" href="#pets">Meet the pets</a>
+      <ul class="stats">
+        <li><b id="statAvail">0</b> waiting</li>
+        <li><b id="statAdopted">0</b> adopted</li>
+        <li><b id="statFavs">0</b> favourites</li>
+      </ul>
+    </div>
+    <div class="stack" id="heroStack" aria-label="Featured pets (click to shuffle)"></div>
+  </section>
+
+  <!-- PET LISTING -->
+  <section class="section" id="pets">
+    <h2>Find your match</h2>
+
+    <div class="filters">
+      <div class="chips" id="typeChips" role="group" aria-label="Filter by type">
+        <button class="chip active" data-type="All">All</button>
+        <button class="chip" data-type="Dog">🐶 Dogs</button>
+        <button class="chip" data-type="Cat">🐱 Cats</button>
+        <button class="chip" data-type="Rabbit">🐰 Rabbits</button>
+        <button class="chip" data-type="Bird">🦜 Birds</button>
+      </div>
+      <label class="inline">Age
+        <select id="ageFilter">
+          <option value="all">Any age</option>
+          <option value="baby">Baby (under 1 year)</option>
+          <option value="young">Young (1–3 years)</option>
+          <option value="adult">Adult (4+ years)</option>
+        </select>
+      </label>
+      <input id="search" type="search" placeholder="Search by name or breed" aria-label="Search pets">
+    </div>
+
+    <p class="count" id="count" aria-live="polite"></p>
+    <div class="grid" id="grid"></div>
+  </section>
+
+  <!-- VIDEO -->
+  <section class="section video-band" id="life">
+    <div>
+      <h2>See how they play</h2>
+      <p>Every pet has a short video profile. Press play on any card to watch, or start with this one.</p>
+    </div>
+    <!-- Replace the src with your own pet video, e.g. videos/playtime.mp4 -->
+    <video controls preload="metadata" poster="" id="lifeVideo">
+      <source src="https://www.w3schools.com/html/mov_bbb.mp4" type="video/mp4">
+      Your browser does not support the video tag.
+    </video>
+  </section>
+
+  <!-- ADOPTION FORM -->
+  <section class="section" id="adopt">
+    <h2>Adoption request</h2>
+    <div class="adopt-wrap">
+      <form id="adoptForm" novalidate>
+        <label class="field">Full name
+          <input name="fullName" type="text" autocomplete="name" placeholder="Priya Raman">
+          <small class="error" id="err-fullName"></small>
+        </label>
+        <label class="field">Email
+          <input name="email" type="email" autocomplete="email" placeholder="priya@example.com">
+          <small class="error" id="err-email"></small>
+        </label>
+        <label class="field">Mobile number
+          <input name="phone" type="tel" inputmode="numeric" maxlength="10" placeholder="10-digit number">
+          <small class="error" id="err-phone"></small>
+        </label>
+        <label class="field">Your age
+          <input name="age" type="number" min="18" max="80" placeholder="18 or above">
+          <small class="error" id="err-age"></small>
+        </label>
+        <label class="field">Pet you want to adopt
+          <select name="petId" id="petSelect"></select>
+          <small class="error" id="err-petId"></small>
+        </label>
+        <label class="field">Where will the pet live?
+          <select name="housing">
+            <option value="">Choose one</option>
+            <option>House with a garden</option>
+            <option>House without a garden</option>
+            <option>Apartment</option>
+            <option>Rented home</option>
+          </select>
+          <small class="error" id="err-housing"></small>
+        </label>
+        <label class="field wide">Address
+          <input name="address" type="text" autocomplete="street-address" placeholder="Street, area, city">
+          <small class="error" id="err-address"></small>
+        </label>
+        <label class="field wide">Why do you want to adopt?
+          <textarea name="reason" rows="4" maxlength="300" placeholder="Tell us about your home and daily routine."></textarea>
+          <span class="hint"><span id="reasonCount">0</span>/300</span>
+          <small class="error" id="err-reason"></small>
+        </label>
+        <label class="check wide">
+          <input type="checkbox" name="agree">
+          <span>I promise to give this pet food, care, and regular vet visits.</span>
+        </label>
+        <small class="error wide" id="err-agree"></small>
+        <button class="btn wide" type="submit">Send adoption request</button>
+      </form>
+
+      <aside class="preview" id="petPreview" aria-live="polite"></aside>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <p>🐾 PetHouse · A simple pet adoption website · Made as a web-technology mini project</p>
+</footer>
+
+<!-- Pet profile popup -->
+<dialog id="petModal">
+  <button class="close" id="closeModal" aria-label="Close">✕</button>
+  <div id="modalBody"></div>
+</dialog>
+
+<div class="toast" id="toast" role="status"></div>
+
+<script src="script.js"></script>
+</body>
+</html>
